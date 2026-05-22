@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Quixure VPN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="noise"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <div class="app">
+
+    <header class="hdr">
+      <div class="hdr__brand">
+        <img src="icons/logo1.png" alt="Quixure VPN" class="hdr__logo-img" />
+      </div>
+      <div id="statusBadge" class="badge disconnected">
+        <span class="badge__dot"></span>
+        <span id="statusText">Off</span>
+      </div>
+    </header>
+
+    <!-- AUTH SCREEN -->
+    <div id="authScreen">
+      <div class="auth-orb" aria-hidden="true">
+        <span class="auth-orb__r auth-orb__r--1"></span>
+        <span class="auth-orb__r auth-orb__r--2"></span>
+        <span class="auth-orb__r auth-orb__r--3"></span>
+        <span class="auth-orb__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2.5"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="auth-head">
+        <h2 class="auth-head__title">Welcome back</h2>
+        <p class="auth-head__sub">Sign in with your Quixure account to connect</p>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label class="field__lbl" for="emailInput">Email</label>
+          <div class="field__box">
+            <svg class="field__ico" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="1" width="16" height="12" rx="1.5"/>
+              <path d="M1 1l8 7 8-7"/>
+            </svg>
+            <input id="emailInput" class="field__inp" type="email" placeholder="you@example.com" autocomplete="username"/>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__lbl" for="passwordInput">Password</label>
+          <div class="field__box">
+            <svg class="field__ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="9" width="12" height="8" rx="1.5"/>
+              <path d="M6 9V6.5a3 3 0 0 1 6 0V9"/>
+              <circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <input id="passwordInput" class="field__inp" type="password" placeholder="••••••••" autocomplete="current-password"/>
+          </div>
+        </div>
+      </div>
+
+      <div id="authMsg" class="msg"></div>
+
+      <div class="auth-actions">
+        <button id="loginBtn" class="btn-primary">
+          <span class="btn-primary__shine"></span>
+          <span class="btn-primary__lbl">Sign In</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VPN SCREEN -->
+    <div id="vpnScreen" class="is-hidden">
+
+      <div class="hero" id="statusCard">
+        <div class="hero__map" aria-hidden="true">
+          <svg viewBox="0 0 310 122" class="map-svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--a)" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="var(--a)" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="dp" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="0.6" cy="0.6" r="0.6" fill="currentColor" opacity="0.45"/>
+              </pattern>
+            </defs>
+            <rect width="310" height="122" fill="url(#dp)" class="mdots"/>
+            <rect width="310" height="122" fill="url(#mapGlow)" class="mglow"/>
+            <g class="mland" fill="currentColor">
+              <ellipse cx="66" cy="48" rx="26" ry="17" opacity="0.17"/>
+              <ellipse cx="142" cy="43" rx="40" ry="22" opacity="0.17"/>
+              <ellipse cx="232" cy="60" rx="31" ry="25" opacity="0.17"/>
+              <ellipse cx="158" cy="93" rx="19" ry="12" opacity="0.14"/>
+              <ellipse cx="50" cy="83" rx="11" ry="8" opacity="0.12"/>
+            </g>
+            <circle class="mring mr1" cx="155" cy="58" r="14" fill="none" stroke="currentColor" stroke-width="0.9"/>
+            <circle class="mring mr2" cx="155" cy="58" r="26" fill="none" stroke="currentColor" stroke-width="0.55"/>
+            <circle class="mring mr3" cx="155" cy="58" r="42" fill="none" stroke="currentColor" stroke-width="0.3"/>
+          </svg>
+          <div class="mpin">
+            <span class="mpin__c"></span>
+            <span class="mpin__w mpin__w1"></span>
+            <span class="mpin__w mpin__w2"></span>
+          </div>
+        </div>
+        <div class="hero__body">
+          <div class="hero__icon" id="shieldIcon">🔓</div>
+          <div class="hero__label" id="statusLabel">Not Protected</div>
+          <div class="hero__sub" id="statusSub">Select a server and connect</div>
+        </div>
+      </div>
+
+      <div class="acct">
+        <div class="acct__l">
+          <span class="acct__dot"></span>
+          <span id="authState" class="acct__name">Logged in</span>
+        </div>
+        <div class="acct__r">
+          <button id="logoutBtn" class="chip">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2H3a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h2.5"/><path d="M9.5 10L12 7l-2.5-3"/><path d="M12 7H5.5"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div id="vpnMsg" class="msg"></div>
+
+      <div class="connect-wrap">
+        <button id="connectBtn" class="cbtn" type="button">
+          <span class="cbtn__track"></span>
+          <span class="cbtn__glow"></span>
+          <span class="cbtn__label">Connect</span>
+        </button>
+      </div>
+
+      <div class="servers-hdr">
+        <div class="sec-hd">
+          <span class="sec-hd__bar"></span>
+          <span class="sec-hd__txt">Proxy Servers</span>
+          <span class="sec-hd__line"></span>
+          <span class="sec-hd__count" id="serverCount"></span>
+        </div>
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6.5" cy="6.5" r="4.5"/>
+            <path d="M14 14l-3.5-3.5"/>
+          </svg>
+          <input id="serverSearch" class="search-inp" type="text" placeholder="Search servers…" autocomplete="off" spellcheck="false"/>
+          <button id="clearSearch" class="search-clear is-hidden" aria-label="Clear">
+            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l6 6M8 2l-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="proxyServerList" class="slist"></div>
+      <div id="noResults" class="no-results is-hidden">No servers match your search.</div>
+
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

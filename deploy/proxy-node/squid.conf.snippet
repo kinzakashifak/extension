@@ -1,0 +1,21 @@
+# Append to /etc/squid/squid.conf on each proxy VPS
+# HTTP proxy port for Chrome extension (authenticated CONNECT)
+
+auth_param basic program /usr/local/bin/proxy-auth-helper.sh
+auth_param basic children 5 startup=1 idle=1
+auth_param basic realm Quixure Proxy
+acl authenticated proxy_auth REQUIRED
+http_port 3128
+
+acl SSL_ports port 443
+acl Safe_ports port 80 443 21 70 210 1025-65535
+acl CONNECT method CONNECT
+
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+http_access allow authenticated
+http_access deny all
+
+# Do not expose SOCKS without auth on public interfaces
+forwarded_for off
+via off
